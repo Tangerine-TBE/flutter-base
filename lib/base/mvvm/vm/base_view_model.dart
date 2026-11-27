@@ -1,13 +1,13 @@
 import '../../../common/log/a_logger.dart';
 import '../../../common/network/dio_client.dart';
 import '../../../common/network/status_code.dart';
-import '../repo/api_repository.dart';
 
 /// Controller基類
 /// BaseVM
-abstract class BaseViewModel    {
+abstract mixin class BaseViewModel {
   /// 頁面狀態 - loading
   void showLoading({bool userInteraction = true});
+
   /// 頁面狀態 - 空
   void showEmpty();
 
@@ -26,7 +26,6 @@ abstract class BaseViewModel    {
   /// 頁面狀態 - loading、空、錯誤均關閉
   void dismiss();
 
- 
   /// 執行future
   Future<T?> apiLaunch<T>(
     Future<AResponse<T>> Function() futureTask, {
@@ -44,7 +43,6 @@ abstract class BaseViewModel    {
     }
 
     // status - empty
-    var data = response.data;
     if (response.isEmpty) {
       showEmpty();
     }
@@ -71,7 +69,7 @@ abstract class BaseViewModel    {
   /// 當需要多個請求同時發出時使用
   /// @return 返回值是动态混合列表，需要开发者自行处理
   /// 如：
-  ///     List<dynamic> results = await apiLaunchMany(() {
+  ///     `List<dynamic>` results = await apiLaunchMany(() {
   ///        mineService.getR1();
   ///        mineService.getR2();
   ///        mineService.getR3();
@@ -91,13 +89,15 @@ abstract class BaseViewModel    {
     for (var response in responses) {
       if (!response.isSuccess) errors.add(response);
       dynamic data = response.data;
-        results.add(data);
+      results.add(data);
     }
 
     if (errors.isNotEmpty) {
       for (AResponse error in errors) {
-        bool isBreak =
-            handleResponseError(error, breakOn: [unauthorized, forbidden]);
+        bool isBreak = handleResponseError(
+          error,
+          breakOn: [unauthorized, forbidden],
+        );
         if (isBreak) break;
       }
     }
@@ -107,10 +107,7 @@ abstract class BaseViewModel    {
 
   /// 錯誤代碼處理
   /// breakCode: 如果和请求code匹配，就返回true
-  bool handleResponseError(
-    AResponse response, {
-    List<int> breakOn = const [],
-  }) {
+  bool handleResponseError(AResponse response, {List<int> breakOn = const []}) {
     logE(
       "----- base_controller._handleResponseError(): code: ${response.code}, message: ${response.message}",
     );
@@ -152,15 +149,11 @@ abstract class BaseViewModel    {
   }
 
   /// lifecycle
-  @override
   void onDetached() {}
 
-  @override
   void onInactive() {}
 
-  @override
   void onPaused() {}
 
-  @override
   void onResumed() {}
 }

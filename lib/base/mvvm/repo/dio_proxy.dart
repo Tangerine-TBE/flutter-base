@@ -19,12 +19,17 @@ abstract class DioProxy extends DioClient {
   /// app defined interceptors
   List<dio.Interceptor> loadInterceptors();
 
+  /// app defined response parser
+  /// 默認使用 common 的 `{ code, msg, result }` 解析規則，
+  /// 業務項目可覆寫以適配自己的報文結構
+  ResponseParser loadResponseParser() => const DefaultResponseParser();
+
   @override
   DioConfig loadOptions() => DioConfig(
-        host: host,
-        proxy: proxy,
-        proxyPort: proxyPort,
-        header: loadDefaultHeader(),
-        interceptors: loadInterceptors(),
-      );
+    host: host,
+    proxy: proxy,
+    proxyPort: proxyPort,
+    header: loadDefaultHeader(),
+    interceptors: loadInterceptors(),
+  );
 }

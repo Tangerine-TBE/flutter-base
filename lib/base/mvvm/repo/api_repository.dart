@@ -18,6 +18,10 @@ abstract class ApiRepository {
 
   abstract DioProxy proxy;
 
+  /// 響應解析器，由 [DioProxy.loadResponseParser] 提供，
+  /// 業務項目可替換成自己的解析規則
+  late final ResponseParser parser = proxy.loadResponseParser();
+
   /// 代理請求
   Future<AResponse<T>> requestOnFuture<T>(
     // 路由
@@ -35,10 +39,7 @@ abstract class ApiRepository {
       cancelToken: _globalCancelToken,
     );
 
-    return AResponse.convert<T>(
-      () => futureTask,
-      (data) => format?.call(data),
-    );
+    return parser.convert<T>(() => futureTask, (data) => format?.call(data));
   }
 
   Future<AResponse<T>> requetFormData<T>(
@@ -54,10 +55,7 @@ abstract class ApiRepository {
       url: path,
       data: params,
     );
-    return AResponse.convert<T>(
-      () => futureTask,
-      (data) => format?.call(data),
-    );
+    return parser.convert<T>(() => futureTask, (data) => format?.call(data));
   }
 
   Future<Stream<AResponse<T>>> requestOnStream<T>(
@@ -74,8 +72,10 @@ abstract class ApiRepository {
       params: params,
       // onResponse: (data) => format?.call(data),
     );
-    return AResponse.convertStream<T>(
-        () => futureTask, (data) => format?.call(data));
+    return parser.convertStream<T>(
+      () => futureTask,
+      (data) => format?.call(data),
+    );
   }
 
   /// 单文件上传 bytes形式
@@ -96,10 +96,7 @@ abstract class ApiRepository {
       body: body,
       progressListener: progressListener,
     );
-    return AResponse.convert<F>(
-      () => futureTask,
-      (data) => format?.call(data),
-    );
+    return parser.convert<F>(() => futureTask, (data) => format?.call(data));
   }
 
   /// 单文件上传
@@ -118,10 +115,7 @@ abstract class ApiRepository {
       progressListener: progressListener,
     );
 
-    return AResponse.convert<F>(
-      () => futureTask,
-      (data) => format?.call(data),
-    );
+    return parser.convert<F>(() => futureTask, (data) => format?.call(data));
   }
 
   /// 多文件上传
@@ -138,10 +132,7 @@ abstract class ApiRepository {
       filePaths: filePaths,
       progressListener: progressListener,
     );
-    return AResponse.convert<F>(
-      () => futureTask,
-      (data) => format?.call(data),
-    );
+    return parser.convert<F>(() => futureTask, (data) => format?.call(data));
   }
 
   /// 下載

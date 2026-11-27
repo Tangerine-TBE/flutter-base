@@ -22,6 +22,8 @@ part './logger.dart';
 
 part './a_response.dart';
 
+part './response_parser.dart';
+
 enum Method { get, post, put, delete, patch }
 
 /// 封裝 - 初始化入口install()

@@ -8,14 +8,14 @@
             "name": "base",
             "request": "launch",
             "type": "dart",
-            "program": "app/launcher/flavor/dev.dart"
+            "program": "example/lib/app/launcher/flavor/dev.dart"
         },
         {
             "name": "base (profile mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile",
-            "program": "app/launcher/flavor/dev.dart"
+            "program": "example/lib/app/launcher/flavor/dev.dart"
         },
         {
             "name": "base (release mode)",

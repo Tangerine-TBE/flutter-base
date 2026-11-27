@@ -1,6 +1,8 @@
 import 'package:common/base/mvvm/repo/dio_proxy.dart';
+import 'package:common/common/network/dio_client.dart';
 import 'package:dio/dio.dart';
 import '../config/build_config.dart';
+import 'sample_response_parser.dart';
 import 'sign_interceptor.dart';
 
 /// 举例如何实现DioClient
@@ -30,14 +32,16 @@ class SampleDioProxy extends DioProxy {
 
   @override
   Map<String, dynamic> loadDefaultHeader() => {
-        "signType": "MD5",
-        "clientId": "2",
-        "token": BuildConfig.token,
-        "typ": "JDBC",
-      };
+    "signType": "MD5",
+    "clientId": "2",
+    "token": BuildConfig.token,
+    "typ": "JDBC",
+  };
 
   @override
-  List<Interceptor> loadInterceptors() => [
-    SignInterceptor(),
-  ];
+  List<Interceptor> loadInterceptors() => [SignInterceptor()];
+
+  /// 使用 example 自己的返回报文解析规则（{ status, message, data }）
+  @override
+  ResponseParser loadResponseParser() => const SampleResponseParser();
 }
