@@ -15,9 +15,9 @@ dependencies:
   ## ---- common ----
   common:
     path: ../
-  flutter_riverpod: ^3.3.2
-  go_router: ^17.2.3
+  go_router: ^17.2.3 # 17.3+ 需 Dart >=3.10
   dio: ^5.9.2
+
 
 
 dev_dependencies:

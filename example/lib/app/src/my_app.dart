@@ -2,7 +2,7 @@ import 'package:common/base/app/base_material_app.dart';
 import 'package:common/base/route/a_route.dart';
 import 'package:common/common/log/a_logger.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:common/common/state/riverpod.dart';
 
 import '../../app_base/config/build_config.dart';
 import '../../app_base/config/user.dart';

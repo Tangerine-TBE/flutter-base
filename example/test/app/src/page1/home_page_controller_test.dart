@@ -1,7 +1,7 @@
 import 'package:common/common/log/a_logger.dart';
 import 'package:example/app/src/page1/home_page_controller.dart';
 import 'package:example/app_base/model/user_info.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:common/common/state/riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeHomeRepository implements HomeRepository {

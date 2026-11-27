@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:common/common/state/riverpod.dart';
 
 import 'home_page_controller.dart';
 

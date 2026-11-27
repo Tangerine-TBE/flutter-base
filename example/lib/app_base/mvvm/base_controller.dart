@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:common/base/mvvm/vm/base_view_model.dart';
 import 'package:common/common/log/a_logger.dart';
 import 'package:common/common/network/dio_client.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:common/common/state/riverpod.dart';
 
 /// 页面 Controller 基类。
 ///

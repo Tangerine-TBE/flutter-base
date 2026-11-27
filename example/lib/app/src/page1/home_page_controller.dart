@@ -1,4 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:common/common/state/riverpod.dart';
 
 import '../../../app_base/model/user_info.dart';
 import '../../../app_base/mvvm/base_controller.dart';
